@@ -27,6 +27,18 @@ foreach ($composer['require'] as $package => $constraint) {
         $changed = true;
     }
 }
+$lock = json_decode(file_get_contents(dirname(__DIR__).'/composer.lock'), true, flags: JSON_THROW_ON_ERROR);
+$locked = array_column([...$lock['packages'], ...($lock['packages-dev'] ?? [])], 'version', 'name');
+foreach ($composer['require'] as $package => $constraint) {
+    if (! str_starts_with($package, 'capell-app/')) {
+        continue;
+    }
+    $lockedVersion = ltrim($locked[$package] ?? 'missing', 'v');
+    if (! in_array('--write', $argv, true) && $lockedVersion !== $constraint) {
+        fwrite(STDOUT, $package.': composer.lock has '.$lockedVersion.', composer.json pins '.$constraint.PHP_EOL);
+        $changed = true;
+    }
+}
 if (in_array('--write', $argv, true)) {
     file_put_contents($path, json_encode($composer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES).PHP_EOL);
 } elseif ($changed) {
