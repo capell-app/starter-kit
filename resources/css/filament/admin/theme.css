@@ -3,3 +3,4 @@
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 @source '../../../../vendor/capell-app/*/resources/views/**/*.blade.php';
+@source '../../../../storage/capell/tailwind-classes.txt';
