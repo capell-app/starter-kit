@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2bb47048732400e2d8eab92490cac60a",
+    "content-hash": "3e6dad18698a0f57d7165150a05213e3",
     "packages": [
         {
             "name": "aimeos/laravel-nestedset",
@@ -705,22 +705,22 @@
         },
         {
             "name": "capell-app/admin",
-            "version": "v1.0.90",
+            "version": "v1.0.91",
             "source": {
                 "type": "git",
                 "url": "https://github.com/capell-app/admin.git",
-                "reference": "ce6d54df8dda650b846c1724df5a12bc4e9eabbc"
+                "reference": "588339cf3656fab843331dad2a98b328f3cf49e8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/capell-app/admin/zipball/ce6d54df8dda650b846c1724df5a12bc4e9eabbc",
-                "reference": "ce6d54df8dda650b846c1724df5a12bc4e9eabbc",
+                "url": "https://api.github.com/repos/capell-app/admin/zipball/588339cf3656fab843331dad2a98b328f3cf49e8",
+                "reference": "588339cf3656fab843331dad2a98b328f3cf49e8",
                 "shasum": ""
             },
             "require": {
                 "amidesfahani/filament-tinyeditor": "^4.0|^5.0",
                 "bezhansalleh/filament-shield": "^4.1",
-                "capell-app/core": "^1.0.88",
+                "capell-app/core": "^1.0.91",
                 "codewithdennis/filament-select-tree": "^4.0",
                 "ext-fileinfo": "*",
                 "ext-intl": "*",
@@ -786,20 +786,20 @@
                 "issues": "https://github.com/capell-app/capell/issues",
                 "source": "https://github.com/capell-app/admin"
             },
-            "time": "2026-12-06T15:31:15+00:00"
+            "time": "2026-12-08T05:15:43+00:00"
         },
         {
             "name": "capell-app/core",
-            "version": "v1.0.90",
+            "version": "v1.0.91",
             "source": {
                 "type": "git",
                 "url": "https://github.com/capell-app/core.git",
-                "reference": "875162dd3257ae09d573bbbb59c771dbb82d1021"
+                "reference": "5f2caed933d996e98e34fe93325e244c31fd6f79"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/capell-app/core/zipball/875162dd3257ae09d573bbbb59c771dbb82d1021",
-                "reference": "875162dd3257ae09d573bbbb59c771dbb82d1021",
+                "url": "https://api.github.com/repos/capell-app/core/zipball/5f2caed933d996e98e34fe93325e244c31fd6f79",
+                "reference": "5f2caed933d996e98e34fe93325e244c31fd6f79",
                 "shasum": ""
             },
             "require": {
@@ -880,11 +880,11 @@
                 "issues": "https://github.com/capell-app/capell/issues",
                 "source": "https://github.com/capell-app/core"
             },
-            "time": "2026-12-06T23:52:45+00:00"
+            "time": "2026-12-08T05:15:43+00:00"
         },
         {
             "name": "capell-app/frontend",
-            "version": "v1.0.90",
+            "version": "v1.0.91",
             "source": {
                 "type": "git",
                 "url": "https://github.com/capell-app/frontend.git",
