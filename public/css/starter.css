@@ -76,6 +76,15 @@ h1 {
   max-width:600px;
   margin-bottom:60px
 }
+.body {
+  font-size:18px;
+  line-height:1.65;
+  max-width:680px;
+  margin-bottom:60px
+}
+.body>:first-child {
+  margin-top:0
+}
 .project {
   display:block
 }

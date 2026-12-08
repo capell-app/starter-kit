@@ -13,6 +13,7 @@
 <main id="main">
     <p class="eyebrow">{{ $studio->kind === 'case-study' ? __('starter.case_study') : __('starter.eyebrow') }}</p>
     <h1>{{ $studio->title }}</h1><p class="intro">{{ $studio->summary }}</p>
+    @if($studio->body !== '')<div class="body">{!! $studio->body !!}</div>@endif
     @if($studio->kind === 'case-study')<dl><dt>{{ __('starter.client') }}</dt><dd>{{ $studio->client }}</dd><dt>{{ __('starter.year') }}</dt><dd>{{ $studio->year }}</dd></dl>@endif
     @if($studio->kind === 'contact')
         <form action="{{ route('contact.send') }}" method="post">

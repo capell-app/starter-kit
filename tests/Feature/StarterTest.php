@@ -12,6 +12,7 @@ use App\Mail\ContactMessage;
 use App\Models\StudioSetting;
 use App\Models\User;
 use Capell\Admin\Filament\Pages\CapellDashboard;
+use Capell\Admin\Filament\Resources\Pages\Pages\CreatePage;
 use Capell\Admin\Filament\Resources\Pages\Pages\EditPage;
 use Capell\Core\Actions\Diagnostics\ResolveCapellInstallationStateAction;
 use Capell\Core\Enums\Diagnostics\CapellInstallationState;
@@ -264,4 +265,29 @@ it('stores database notifications for the administrator', function (): void {
     });
 
     expect($administrator->notifications()->count())->toBe(1);
+});
+
+it('renders the body paragraph an editor writes on a new page', function (): void {
+    $this->actingAs(User::query()->where('email', 'admin@example.test')->firstOrFail());
+    $form = Livewire::test(CreatePage::class)->set('data.site_id', StudioSetting::query()->firstOrFail()->site_id);
+    $translation = array_key_first($form->get('data.translations'));
+    $paragraph = ['type' => 'doc', 'content' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Our process starts with a long conversation.']]]]];
+    $form->fillForm(['name' => 'Process'])
+        ->set("data.translations.{$translation}.title", 'Our process')
+        ->set("data.translations.{$translation}.meta.slug", 'process')
+        ->set("data.translations.{$translation}.content", $paragraph)
+        ->call('create')->assertHasNoFormErrors();
+
+    $response = $this->get('/process')->assertOk();
+    $dom = new DOMDocument;
+    @$dom->loadHTML($response->getContent());
+    $body = (new DOMXPath($dom))->query('//main//p[normalize-space()="Our process starts with a long conversation."]');
+    expect($body->length)->toBe(1);
+});
+
+it('strips unsafe markup from page body content', function (): void {
+    Page::query()->where('name', 'Home')->firstOrFail()->translations()->firstOrFail()
+        ->update(['content' => '<p>Welcome to the studio.</p><script>alert(1)</script><p onclick="alert(2)">Read more</p>']);
+    $this->get('/')->assertOk()->assertSee('<p>Welcome to the studio.</p>', false)
+        ->assertDontSee('<script>alert(1)</script>', false)->assertDontSee('onclick', false);
 });
