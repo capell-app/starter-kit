@@ -1,0 +1,6 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../vendor/capell-app/*/resources/views/**/*.blade.php';
+@source '../../../../storage/capell/tailwind-classes.txt';

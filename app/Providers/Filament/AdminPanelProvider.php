@@ -28,9 +28,15 @@ use Override;
 
 class AdminPanelProvider extends PanelProvider
 {
+    private const string THEME = 'resources/css/filament/admin/theme.css';
+
     #[Override]
     public function panel(Panel $panel): Panel
     {
+        if ($this->hasBuiltTheme()) {
+            $panel->viteTheme(self::THEME);
+        }
+
         return $panel
             ->default()
             ->id('admin')
@@ -68,5 +74,22 @@ class AdminPanelProvider extends PanelProvider
             ->plugin(CapellAdminPlugin::make())
             ->navigationItems(CapellAdmin::getNavigationItems())
             ->navigationGroups(CapellAdmin::getNavigationGroups());
+    }
+
+    /**
+     * Filament throws when a Vite theme is registered but the build has no manifest entry for it,
+     * so a project that has not run the frontend build yet falls back to Filament's stock styles.
+     */
+    private function hasBuiltTheme(): bool
+    {
+        $manifest = public_path('build/manifest.json');
+
+        if (! is_file($manifest)) {
+            return false;
+        }
+
+        $entries = json_decode((string) file_get_contents($manifest), true);
+
+        return is_array($entries) && array_key_exists(self::THEME, $entries);
     }
 }
