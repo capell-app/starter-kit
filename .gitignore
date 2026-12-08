@@ -40,7 +40,10 @@ Thumbs.db
 /public/vendor/
 /public/capell-logo.svg
 /resources/views/vendor/
-/resources/css/filament/
+/resources/css/filament/*
+!/resources/css/filament/admin/
+/resources/css/filament/admin/*
+!/resources/css/filament/admin/theme.css
 /config/paginateroute.php
 /bootstrap/*.bak
 !/database/settings/.gitignore
