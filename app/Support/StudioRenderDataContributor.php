@@ -6,6 +6,7 @@ namespace App\Support;
 
 use App\Models\StudioSetting;
 use Capell\Core\Models\Translation;
+use Capell\Frontend\Actions\BuildPublicContentDataAction;
 use Capell\Frontend\Contracts\PublicRenderDataContributor;
 use Capell\Frontend\Data\FrontendRenderContextData;
 use Capell\Frontend\Data\PublicRenderDataCacheDependencyData;
@@ -15,6 +16,9 @@ use Override;
 
 final class StudioRenderDataContributor implements PublicRenderDataContributor
 {
+    /** Changes whenever the contributed fields change, so cached render data from an earlier shape is rebuilt. */
+    private const string PAYLOAD_VERSION = 'body-v1';
+
     #[Override]
     public function key(): string
     {
@@ -40,7 +44,7 @@ final class StudioRenderDataContributor implements PublicRenderDataContributor
         $translation = $context->page->translations()->where('language_id', $context->language->id)->firstOrFail();
 
         return new PublicRenderDataContributionMetadataData(
-            fingerprint: hash('sha256', $settings->toJson().$translation->toJson()),
+            fingerprint: hash('sha256', self::PAYLOAD_VERSION.$settings->toJson().$translation->toJson()),
             cacheDependencies: [PublicRenderDataCacheDependencyData::forModel($settings), PublicRenderDataCacheDependencyData::forModel($translation)],
         );
     }
@@ -58,6 +62,15 @@ final class StudioRenderDataContributor implements PublicRenderDataContributor
             'title' => $translation->title,
             'summary' => $translation->meta['summary'] ?? '',
             'kind' => $context->page->blueprint->key,
+            'body' => BuildPublicContentDataAction::run(
+                content: $translation->content,
+                contentType: $context->page->content_structure,
+                title: null,
+                pageRecord: $context->page,
+                site: $context->site,
+                layout: $context->layout,
+                theme: $context->theme,
+            )->bodyHtml,
         ]);
     }
 }
