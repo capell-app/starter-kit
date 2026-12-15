@@ -13,8 +13,8 @@
     "require": {
         "php": "^8.4",
         "capell-app/admin": "1.0.91",
-        "capell-app/core": "1.0.91",
-        "capell-app/frontend": "1.0.91",
+        "capell-app/core": "1.0.92",
+        "capell-app/frontend": "1.0.92",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0"
     },
