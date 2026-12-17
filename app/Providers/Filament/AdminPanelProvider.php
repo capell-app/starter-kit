@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\StudioDashboard;
 use App\Filament\Widgets\StudioSettingsWidget;
 use Capell\Admin\Facades\CapellAdmin;
-use Capell\Admin\Filament\Pages\CapellDashboard;
 use Capell\Admin\Filament\Plugin\CapellAdminPlugin;
 use Capell\Admin\Http\Middleware\SetSitePermissionScope;
 use Filament\Http\Middleware\Authenticate;
@@ -48,7 +48,7 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
-                CapellDashboard::class,
+                StudioDashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
