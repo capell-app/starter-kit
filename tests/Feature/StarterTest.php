@@ -11,7 +11,6 @@ use App\Filament\Widgets\StudioSettingsWidget;
 use App\Mail\ContactMessage;
 use App\Models\StudioSetting;
 use App\Models\User;
-use Capell\Admin\Filament\Pages\CapellDashboard;
 use Capell\Admin\Filament\Resources\Pages\Pages\CreatePage;
 use Capell\Admin\Filament\Resources\Pages\Pages\EditPage;
 use Capell\Core\Actions\Diagnostics\ResolveCapellInstallationStateAction;
@@ -208,7 +207,7 @@ it('rolls back a colliding example and can recover after the URL is released', f
 
 it('shows the settings widget on the actual Capell dashboard', function (): void {
     $this->actingAs(User::query()->where('email', 'admin@example.test')->firstOrFail());
-    Livewire::test(CapellDashboard::class)->assertSeeLivewire(StudioSettingsWidget::class);
+    $this->get('/admin')->assertOk()->assertSeeLivewire(StudioSettingsWidget::class);
 });
 
 it('provides default design records for newly authored pages', function (): void {
