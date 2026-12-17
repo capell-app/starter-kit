@@ -25,3 +25,53 @@ jobs:
       - run: composer run setup
       - run: php artisan capell:doctor --no-interaction
       - run: vendor/bin/pest --ci
+  # Keep main's pins on the latest release through one reusable pull request.
+  # Nothing here pushes to main: the pin lands only when that pull request merges.
+  pin-pull-request:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PIN_BRANCH: chore/pin-latest-release
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea
+        with:
+          php-version: '8.4'
+          extensions: intl, mbstring, pdo_sqlite, exif, gd, zip
+          coverage: none
+      - run: cp composer.json "$RUNNER_TEMP/composer.before.json"
+      - run: php scripts/pin-capell-release.php --write
+      - run: composer update 'capell-app/*' --with-all-dependencies --no-interaction --prefer-dist --no-scripts
+      - run: php scripts/pin-capell-release.php
+      - name: Open, update or close the pin pull request
+        run: |
+          open="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$PIN_BRANCH" --base main --state open --json number --jq '.[0].number // ""')"
+          decision="$(php scripts/pin-pull-request.php "$RUNNER_TEMP/composer.before.json" composer.json "$open")"
+          action="$(jq -r .action <<<"$decision")"
+          title="$(jq -r .title <<<"$decision")"
+          jq -r .body <<<"$decision" > "$RUNNER_TEMP/pin-body.md"
+          echo "Pin pull request: $action"
+          case "$action" in
+            none) ;;
+            close)
+              gh pr close "$open" --repo "$GITHUB_REPOSITORY" --delete-branch --comment "main already pins the latest Capell release."
+              ;;
+            create|update)
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git switch -C "$PIN_BRANCH"
+              git add composer.json composer.lock
+              git commit -m "$title"
+              # The branch belongs to this job and is rebuilt from main on every run.
+              git push --force origin "$PIN_BRANCH"
+              if [ "$action" = create ]; then
+                gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$PIN_BRANCH" --title "$title" --body-file "$RUNNER_TEMP/pin-body.md"
+              else
+                gh pr edit "$open" --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/pin-body.md"
+              fi
+              ;;
+            *) echo "Unknown pin pull request action: $action" >&2; exit 1 ;;
+          esac
